@@ -75,6 +75,7 @@ with open("samples.txt", "r") as file:
 - Python indexing starts at zero.
 - Use comments to explain important steps.
 - Test code with small input files before using large datasets.
+python-modules
 ## Importing Modules
 
 Modules give Python extra tools and functions. Use `import` at the beginning of a script to access these tools.
@@ -90,3 +91,39 @@ The output is 5.0 because `math.sqrt()` calculates the square root of a number.
 
 The math module is useful for calculations when working with biological data.
 
+
+## Error Handling
+
+The `try` and `except` statements help prevent a program from crashing when an error happens.
+
+```python
+while True:
+    try:
+        read_count = int(input("Enter read count: "))
+        print(read_count)
+        break
+    except ValueError:
+        print("Please enter a number.")
+```
+
+The `while` loop allows the user to try again if they enter an invalid value. The `break` statement stops the loop once a valid number is entered.
+
+This is useful when working with data that may contain invalid values.
+
+## User Input
+
+The `input()` function allows users to enter information into a Python program.
+
+```python
+sample_name = input("Enter sample name: ")
+print("Sample:", sample_name)
+```
+
+By default, Python stores user input as text. Use `int()` or `float()` if you need to convert the input into a number.
+
+```python
+read_count = int(input("Enter read count: "))
+print(read_count)
+```
+
+This is useful when working with different samples or numerical data without having to change the original script.
