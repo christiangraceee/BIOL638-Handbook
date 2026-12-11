@@ -460,3 +460,21 @@ ggsave(
 ```r
 sessionInfo()
 ```
+## Sorting Data in R
+
+Sorting helps organize data from smallest to largest or largest to smallest.
+
+```r
+counts <- c(120, 350, 80, 250)
+
+sort(counts)
+sort(counts, decreasing = TRUE)
+```
+
+The `sort()` function sorts individual values, while `order()` can be used to sort rows in a data frame.
+
+```r
+genes[order(genes$Control), ]
+```
+
+This is useful when organizing genes based on their expression levels.
