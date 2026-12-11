@@ -20,7 +20,7 @@ ls -l
 ls -lah
 ```
 
-The `-l` option shows details, and `-a` includes hidden files.
+The `-l` option shows detailed information, `-a` includes hidden files, and `-h` displays file sizes in a human-readable format such as KB or MB.
 
 ## Move Between Directories
 
