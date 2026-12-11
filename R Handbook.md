@@ -460,3 +460,15 @@ ggsave(
 ```r
 sessionInfo()
 ```
+## 15. Getting Help in R
+
+If you forget how a command works, R has built-in tools that can help.
+
+```r
+?mean
+example(mean)
+```
+
+The `?` opens the documentation for a command, while `example()` shows examples of how to use it.
+
+This is helpful when learning new commands or figuring out how a function works.
