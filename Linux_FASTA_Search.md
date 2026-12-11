@@ -8,7 +8,7 @@ FASTA files contain biological sequences identified by headers beginning with th
 grep "^>" sequences.fasta
 ```
 
-The caret symbol (^) indicates the beginning of a line.
+The caret symbol (^) indicates the beginning of a line
 
 ## Count the Number of Sequences
 
