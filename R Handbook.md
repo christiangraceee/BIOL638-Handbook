@@ -468,13 +468,25 @@ R allows you to save objects so you can use them again later without repeating y
 counts <- c(120, 250, 180, 320)
 
 saveRDS(counts, "counts.rds")
-```
-
-To load the saved object back into R, use:
-
-```r
 counts <- readRDS("counts.rds")
 ```
 
-This is useful when working with large biological datasets or continuing an analysis later.
+The `saveRDS()` function saves one object, while `save()` can save multiple objects at once.
 
+```r
+save(counts, file = "counts.RData")
+load("counts.RData")
+```
+
+The `readRDS()` function allows you to assign the saved object to a variable, while `load()` restores objects with their original names.
+
+### Saving a DGEList Object
+
+After creating a DGEList object, it can be saved and loaded again for later analysis.
+
+```r
+saveRDS(dge, "dge.rds")
+dge <- readRDS("dge.rds")
+```
+
+This helps researchers continue their differential gene expression analysis without having to repeat earlier steps.
