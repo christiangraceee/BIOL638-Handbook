@@ -81,12 +81,15 @@ with open("samples.txt", "r") as file:
 The `try` and `except` statements help prevent a program from crashing when an error happens.
 
 ```python
-try:
-    read_count = int(input("Enter read count: "))
-    print(read_count)
-except ValueError:
-    print("Please enter a number.")
+while True:
+    try:
+        read_count = int(input("Enter read count: "))
+        print(read_count)
+        break
+    except ValueError:
+        print("Please enter a number.")
 ```
 
-If the user enters a letter instead of a number, Python displays an error message instead of crashing. This is useful when working with data that may contain invalid values.
+The `while` loop allows the user to try again if they enter an invalid value. The `break` statement stops the loop once a valid number is entered.
 
+This is useful when working with data that may contain invalid values.
