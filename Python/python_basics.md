@@ -75,6 +75,21 @@ with open("samples.txt", "r") as file:
 - Python indexing starts at zero.
 - Use comments to explain important steps.
 - Test code with small input files before using large datasets.
+python-modules
+## Importing Modules
+
+Modules give Python extra tools and functions. Use `import` at the beginning of a script to access these tools.
+
+```python
+import math
+
+number = 25
+print(math.sqrt(number))
+```
+
+The output is 5.0 because `math.sqrt()` calculates the square root of a number.
+
+The math module is useful for calculations when working with biological data.
 
 
 ## Error Handling
