@@ -24,7 +24,7 @@ This counts the number of FASTA headers, which corresponds to the number of sequ
 grep "^>" sequences.fasta | grep -i "rpoB"
 ```
 
-The -i option makes the search case-insensitive.
+The -i option makes the search case-insensitive
 
 ## Count Sequences in Compressed Files
 
