@@ -460,3 +460,21 @@ ggsave(
 ```r
 sessionInfo()
 ```
+## Saving and Loading R Objects
+
+R allows you to save objects so you can use them again later without repeating your work.
+
+```r
+counts <- c(120, 250, 180, 320)
+
+saveRDS(counts, "counts.rds")
+```
+
+To load the saved object back into R, use:
+
+```r
+counts <- readRDS("counts.rds")
+```
+
+This is useful when working with large biological datasets or continuing an analysis later.
+
