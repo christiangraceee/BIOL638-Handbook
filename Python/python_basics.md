@@ -75,3 +75,20 @@ with open("samples.txt", "r") as file:
 - Python indexing starts at zero.
 - Use comments to explain important steps.
 - Test code with small input files before using large datasets.
+## User Input
+
+The `input()` function allows users to enter information into a Python program.
+
+```python
+sample_name = input("Enter sample name: ")
+print("Sample:", sample_name)
+```
+
+By default, Python stores user input as text. Use `int()` or `float()` if you need to convert the input into a number.
+
+```python
+read_count = int(input("Enter read count: "))
+print(read_count)
+```
+
+This is useful when working with different samples or numerical data without having to change the original script.
