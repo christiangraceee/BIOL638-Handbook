@@ -4,8 +4,6 @@ Visualization helps identify expression patterns and important genes.
 
 ## Create a Scatter Plot
 
-A scatter plot can compare expression values between two samples.
-
 ```r
 plot(
   log_counts[, 1],
@@ -21,19 +19,17 @@ plot(
 A volcano plot displays statistical significance and fold change.
 
 ```r
-results$minus_log10_p <- -log10(results$adjusted_p_value)
+results$minus_log10_p <- -log10(results$adj.P.Val)
 
 plot(
-  results$log2_fold_change,
+  results$logFC,
   results$minus_log10_p,
-  xlab = "Log2 Fold Change",
+  xlab = "LogFC",
   ylab = "-Log10 Adjusted P-Value",
   main = "Differential-Expression Results",
   pch = 19
 )
 ```
-
-Genes farther from the center and higher on the plot often have larger changes and stronger statistical evidence.
 
 ## Highlight Significant Genes
 
@@ -41,39 +37,63 @@ Genes farther from the center and higher on the plot often have larger changes a
 results$significant <- "Not significant"
 
 results$significant[
-  results$adjusted_p_value < 0.05 &
-  results$log2_fold_change > 1
+  results$adj.P.Val < 0.05 &
+  results$logFC > 1
 ] <- "Upregulated"
 
 results$significant[
-  results$adjusted_p_value < 0.05 &
-  results$log2_fold_change < -1
+  results$adj.P.Val < 0.05 &
+  results$logFC < -1
 ] <- "Downregulated"
 
+color_map <- c(
+  "Not significant" = "gray",
+  "Upregulated" = "red",
+  "Downregulated" = "blue"
+)
+
+point_colors <- unname(color_map[results$significant])
+
 plot(
-  results$log2_fold_change,
+  results$logFC,
   results$minus_log10_p,
-  col = results$significant,
-  xlab = "Log2 Fold Change",
+  col = point_colors,
+  xlab = "LogFC",
   ylab = "-Log10 Adjusted P-Value",
   main = "Significant Differential Expression",
+  pch = 19
+)
+
+legend(
+  "topright",
+  legend = names(color_map),
+  col = color_map,
   pch = 19
 )
 ```
 
 ## Create a Heatmap
 
-A heatmap displays expression values across genes and samples.
+The row names of `results` and `log_counts` should contain matching gene identifiers.
 
 ```r
-top_genes <- order(results$adjusted_p_value)[1:20]
+top_gene_ids <- rownames(results)[
+  order(results$adj.P.Val)[1:20]
+]
+
+top_gene_ids <- intersect(
+  top_gene_ids,
+  rownames(log_counts)
+)
 
 heatmap(
-  as.matrix(log_counts[top_genes, ]),
+  as.matrix(log_counts[top_gene_ids, , drop = FALSE]),
   scale = "row",
   main = "Top Differentially Expressed Genes"
 )
 ```
+
+Selecting genes by identifier helps ensure that the correct genes are matched to the expression matrix.
 
 ## Save a Plot
 
@@ -96,5 +116,6 @@ dev.off()
 - Label axes clearly.
 - Use descriptive plot titles.
 - Record filtering and significance thresholds.
+- Use explicit colors for significance categories.
+- Select genes by identifiers when matching results to expression matrices.
 - Save figures with informative filenames.
-- Check whether samples cluster according to their biological condition.
