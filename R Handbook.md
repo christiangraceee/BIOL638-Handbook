@@ -460,6 +460,7 @@ ggsave(
 ```r
 sessionInfo()
 ```
+
 ## Saving and Loading R Objects
 
 R allows you to save objects so you can use them again later without repeating your work.
@@ -490,3 +491,35 @@ dge <- readRDS("dge.rds")
 ```
 
 This helps researchers continue their differential gene expression analysis without having to repeat earlier steps.
+
+## 15. Getting Help in R
+
+If you forget how a command works, R has built-in tools that can help.
+
+```r
+?mean
+example(mean)
+```
+
+The `?` opens the documentation for a command, while `example()` shows examples of how to use it.
+
+This is helpful when learning new commands or figuring out how a function works.
+## Sorting Data in R
+
+Sorting helps organize data from smallest to largest or largest to smallest.
+
+```r
+counts <- c(120, 350, 80, 250)
+
+sort(counts)
+sort(counts, decreasing = TRUE)
+```
+
+The `sort()` function sorts individual values, while `order()` can be used to sort rows in a data frame.
+
+```r
+genes[order(genes$Control), ]
+```
+
+This is useful when organizing genes based on their expression levels.
+
